@@ -81,23 +81,6 @@ npm run build
 
 ---
 
-## Deploying to Vercel
-
-1. Import this GitHub repository into [Vercel](https://vercel.com/new).
-2. Add optional environment variables (`MONGODB_URI`, `JWT_SECRET`, `OPENAI_API_KEY`) in Project Settings.
-3. Deploy (zero additional build configuration required for Next.js 15 App Router).
-
----
-
-## Pitch Deliverables & Docs
-
-- [API Documentation](docs/API.md)
-- [Team Sapphire 14-Slide Pitch Deck (PPTX)](docs/Team-Sapphire-WealthWise-Pitch.pptx)
-- [Team Sapphire Pitch Proposal (PDF)](docs/Team-Sapphire-WealthWise-Pitch.pdf)
-- [Complete Feature Guide (PDF)](docs/WealthWise-Complete-Feature-Guide.pdf)
-
----
-
 ## Financial Safety & Educational Disclaimer
 
 WealthWise is strictly an **educational personal financial wellness platform**. It is **not** a SEBI-registered Investment Adviser (RIA), broker, or distributor. All investment simulations use clearly labeled illustrative assumptions; market-linked investments are subject to market risks and returns are never guaranteed. All financial metrics are calculated via audited, deterministic TypeScript formulas rather than LLM guesswork.
