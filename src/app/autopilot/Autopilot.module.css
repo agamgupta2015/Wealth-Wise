@@ -1,0 +1,305 @@
+.heroBanner {
+  background: linear-gradient(135deg, #002970 0%, #001B4B 100%);
+  border: 1px solid rgba(0, 186, 242, 0.35);
+  border-radius: 18px;
+  padding: 26px 28px;
+  color: #FFFFFF;
+  margin-bottom: 22px;
+  box-shadow: 0 14px 36px rgba(0, 41, 112, 0.14);
+}
+
+.heroTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.heroTitle {
+  font-size: 1.48rem;
+  color: #FFFFFF;
+  margin: 8px 0 6px;
+}
+
+.heroSub {
+  color: #BAE6FD;
+  font-size: 0.9rem;
+  max-width: 680px;
+  line-height: 1.55;
+}
+
+.protocolTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(0, 186, 242, 0.18);
+  border: 1px solid rgba(0, 186, 242, 0.45);
+  color: #7DD3FC;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.connectorsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.connectorPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: 0.77rem;
+  font-weight: 600;
+  color: #F1F5F9;
+}
+
+.dotLive {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.8);
+}
+
+/* Workflows Stack */
+.workflowGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.workflowCard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  min-width: 0;
+  overflow: hidden;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.workflowCardActive {
+  border-color: #00BAF2;
+  box-shadow: var(--shadow-md);
+}
+
+.wfHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.wfHeaderLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.wfIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #E8F8FD;
+  border: 1px solid rgba(0, 186, 242, 0.3);
+  color: #002970;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wfTitle {
+  font-size: 1.08rem;
+  color: #002970;
+  margin-bottom: 4px;
+}
+
+.wfPain {
+  font-size: 0.85rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.wfMetaRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+/* Analysis Result Drawer */
+.resultBox {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.headlineRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.headlineText {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #002970;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metricTile {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+  padding: 11px 13px;
+}
+
+.metricLabel {
+  font-size: 0.72rem;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.metricVal {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #002970;
+  margin-top: 3px;
+}
+
+.findingsList {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.86rem;
+  color: #334155;
+  line-height: 1.52;
+}
+
+.actionBox {
+  background: #F2FAFE;
+  border: 1px solid rgba(0, 186, 242, 0.4);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.actionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.safetyList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.safetyItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  font-size: 0.8rem;
+  color: #065F46;
+}
+
+.safetyItem svg {
+  color: #059669;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.jsonInspector {
+  background: #0F172A;
+  color: #E2E8F0;
+  border-radius: 10px;
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-width: 100%;
+  max-height: 260px;
+  line-height: 1.45;
+}
+
+/* Bottom Split: Resources & Audit Log */
+.bottomGrid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.3fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.resourceBtn {
+  width: 100%;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  transition: all var(--transition-fast);
+}
+
+.resourceBtn:hover {
+  border-color: #00BAF2;
+  background: #F2FAFE;
+}
+
+@media (max-width: 1024px) {
+  .metricsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bottomGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+  .heroBanner {
+    padding: 20px 18px;
+  }
+}

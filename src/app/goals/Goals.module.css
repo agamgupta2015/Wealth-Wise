@@ -1,0 +1,154 @@
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.summaryCard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+}
+
+.summaryLabel {
+  font-size: 0.78rem;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.summaryVal {
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: #002970;
+  margin-top: 4px;
+}
+
+.templatesBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.templateChip {
+  background: #FFFFFF;
+  border: 1px dashed #94A3B8;
+  color: #334155;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.templateChip:hover {
+  border-color: #00BAF2;
+  color: #002970;
+  background: #E8F8FD;
+}
+
+.goalsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.goalCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.goalHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.goalTitle {
+  font-size: 1.08rem;
+  margin-bottom: 4px;
+  color: #002970;
+}
+
+.goalBadges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.amountRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.savedVal {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #002970;
+}
+
+.targetVal {
+  font-size: 0.86rem;
+  color: #64748B;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+}
+
+.metaItem span {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748B;
+}
+
+.metaItem strong {
+  font-size: 0.88rem;
+  color: #002970;
+}
+
+.goalActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #E2E8F0;
+}
+
+.formGrid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 980px) {
+  .summaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .goalsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .summaryGrid,
+  .metaGrid,
+  .formGrid2 {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,454 @@
+.page {
+  min-height: 100vh;
+  background: #F5F7FA;
+  color: #0F172A;
+}
+
+/* Sticky Paytm Top Navigation */
+.topNav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border-top: 3px solid #00BAF2;
+  border-bottom: 1px solid #E2E8F0;
+  box-shadow: 0 2px 10px rgba(0, 41, 112, 0.04);
+}
+
+.topNavInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 13px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Section Jump Bar */
+.jumpBar {
+  border-bottom: 1px solid #E2E8F0;
+  background: #FFFFFF;
+}
+
+.jumpInner {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.jumpInner::-webkit-scrollbar {
+  display: none;
+}
+
+.jumpLink {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #475569;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.jumpLink:hover {
+  color: #002970;
+  background: #E8F8FD;
+  border-color: rgba(0, 186, 242, 0.35);
+}
+
+/* Main Document Container */
+.main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 32px 24px 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* Signature Paytm Deep-Navy Executive Hero */
+.heroCard {
+  background: linear-gradient(145deg, #002970 0%, #001B4B 100%);
+  border: 1px solid rgba(0, 186, 242, 0.35);
+  border-radius: 20px;
+  padding: 34px 36px;
+  box-shadow: 0 16px 40px rgba(0, 41, 112, 0.16);
+  color: #FFFFFF;
+}
+
+.themePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(0, 186, 242, 0.18);
+  border: 1px solid rgba(0, 186, 242, 0.45);
+  color: #7DD3FC;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 16px;
+}
+
+.heroTitle {
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  margin-bottom: 12px;
+  color: #FFFFFF;
+}
+
+.heroAccent {
+  color: #00BAF2;
+}
+
+.heroLead {
+  font-size: 1.02rem;
+  color: #E2E8F0;
+  max-width: 780px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.promptQuote {
+  padding: 14px 18px;
+  border-left: 4px solid #00BAF2;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 0 12px 12px 0;
+  font-size: 0.9rem;
+  color: #F8FAFC;
+  line-height: 1.55;
+}
+
+.promptQuote strong {
+  color: #7DD3FC;
+}
+
+/* Numbered Pure-White Paytm Section Card */
+.sectionCard {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 18px;
+  padding: 26px 28px;
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 120px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #EEF3F9;
+  flex-wrap: wrap;
+}
+
+.sectionHeadLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sectionNum {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #002970;
+  color: #00BAF2;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sectionTitle {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #002970;
+}
+
+.sectionSub {
+  font-size: 0.8rem;
+  color: #64748B;
+}
+
+/* Grids */
+.grid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.grid4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.subBox {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 13px;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.subBoxAccent {
+  background: #F2FAFE;
+  border-color: rgba(0, 186, 242, 0.35);
+}
+
+.subBoxWarn {
+  background: #FFFBEB;
+  border-color: #FDE68A;
+}
+
+.subBoxTitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #002970;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.subBoxText {
+  font-size: 0.86rem;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.bulletList {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 0.87rem;
+  color: #334155;
+  line-height: 1.55;
+}
+
+.bulletList strong {
+  color: #002970;
+}
+
+/* KPI Stat Highlight */
+.statBox {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 13px;
+  padding: 16px;
+}
+
+.statLabel {
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #64748B;
+  font-weight: 700;
+}
+
+.statValue {
+  font-size: 1.48rem;
+  font-weight: 800;
+  color: #002970;
+  margin: 6px 0 4px;
+}
+
+.statNote {
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.45;
+}
+
+/* Team Editable Strip */
+.teamMetaRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.memberChip {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.memberAvatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #002970;
+  color: #00BAF2;
+  font-weight: 800;
+  font-size: 0.82rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Mini Live Bridge Demo Widget */
+.bridgeBox {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #F2FAFE;
+  border: 1px solid rgba(0, 186, 242, 0.35);
+}
+
+.bridgeTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.bridgeBars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.bridgeCol {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 11px;
+  padding: 13px 14px;
+}
+
+.bridgeColLabel {
+  font-size: 0.75rem;
+  color: #475569;
+  font-weight: 600;
+}
+
+.bridgeColVal {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #002970;
+  margin: 4px 0 2px;
+}
+
+/* Bottom Paytm Navy CTA */
+.ctaCard {
+  background: linear-gradient(135deg, #002970 0%, #001B4B 100%);
+  border: 1px solid rgba(0, 186, 242, 0.35);
+  border-radius: 18px;
+  padding: 26px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  color: #FFFFFF;
+}
+
+.ctaCard h2 {
+  color: #FFFFFF;
+}
+
+.ctaCard p {
+  color: #BAE6FD;
+}
+
+.disclaimerFoot {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #64748B;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+@media (max-width: 860px) {
+  .grid3,
+  .grid4,
+  .bridgeBars {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .heroCard {
+    padding: 24px 20px;
+  }
+  .sectionCard {
+    padding: 20px 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .grid2,
+  .grid3,
+  .grid4,
+  .bridgeBars {
+    grid-template-columns: 1fr;
+  }
+  .main {
+    padding: 20px 14px 48px;
+  }
+  .topNavInner {
+    padding: 12px 14px;
+  }
+}
+
+@media print {
+  .topNav,
+  .jumpBar,
+  .noPrint {
+    display: none !important;
+  }
+  .page {
+    background: #FFFFFF !important;
+  }
+  .main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    gap: 14px !important;
+  }
+  .heroCard,
+  .sectionCard,
+  .subBox,
+  .statBox,
+  .memberChip,
+  .bridgeBox,
+  .bridgeCol {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

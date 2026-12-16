@@ -1,0 +1,151 @@
+.layoutGrid {
+  display: grid;
+  grid-template-columns: 1.05fr 1.2fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.formSectionTitle {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #00BAF2;
+  font-weight: 800;
+  margin: 18px 0 10px;
+}
+
+.formSectionTitle:first-of-type {
+  margin-top: 6px;
+}
+
+.scoreHero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #E2E8F0;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.scoreStats {
+  flex: 1;
+  min-width: 220px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.miniStat {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.miniStatLabel {
+  font-size: 0.74rem;
+  color: #64748B;
+  font-weight: 600;
+}
+
+.miniStatVal {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #002970;
+  margin-top: 3px;
+}
+
+.indicatorGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.indicatorCard {
+  padding: 15px 16px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.indicatorHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.indicatorName {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: #002970;
+}
+
+.indicatorMeta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+}
+
+.indicatorText {
+  font-size: 0.82rem;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.suggestionList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.suggestionItem {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.86rem;
+  color: #0F172A;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #F2FAFE;
+  border: 1px solid rgba(0, 186, 242, 0.3);
+}
+
+.improveItem {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.86rem;
+  color: #92400E;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+}
+
+@media (max-width: 1080px) {
+  .layoutGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .formGrid,
+  .scoreStats {
+    grid-template-columns: 1fr;
+  }
+}

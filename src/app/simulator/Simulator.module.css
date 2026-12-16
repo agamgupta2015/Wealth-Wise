@@ -1,0 +1,165 @@
+.tabStrip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  padding: 6px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.tab {
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.tab:hover {
+  color: #002970;
+  background: #F2FAFE;
+}
+
+.tabActive {
+  background: #002970;
+  border-color: #002970;
+  color: #FFFFFF;
+}
+
+.simGrid {
+  display: grid;
+  grid-template-columns: 0.95fr 1.3fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.sliderBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.sliderTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sliderLabel {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.sliderNumInput {
+  width: 132px;
+  text-align: right;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #F2FAFE;
+  border: 1px solid rgba(0, 186, 242, 0.4);
+  color: #002970;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.sliderBounds {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: #64748B;
+}
+
+.resultHeroGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.resultCard {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.resultCardHighlight {
+  background: linear-gradient(135deg, #002970 0%, #003A94 100%);
+  border-color: #002970;
+  color: #FFFFFF;
+}
+
+.resultCardHighlight .resultLabel {
+  color: #BAE6FD;
+}
+
+.resultCardHighlight .resultValue {
+  color: #FFFFFF !important;
+}
+
+.resultLabel {
+  font-size: 0.75rem;
+  color: #64748B;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.resultValue {
+  font-size: 1.24rem;
+  font-weight: 700;
+  color: #002970;
+}
+
+.chartBox {
+  width: 100%;
+  height: 290px;
+  margin-bottom: 18px;
+}
+
+.assumptionsBox {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 16px;
+}
+
+.assumptionsBox h4 {
+  font-size: 0.84rem;
+  margin-bottom: 8px;
+  color: #002970;
+}
+
+.assumptionsBox ul {
+  padding-left: 18px;
+  font-size: 0.8rem;
+  color: #475569;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.scenarioSection {
+  margin-top: 22px;
+}
+
+@media (max-width: 1040px) {
+  .simGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .resultHeroGrid {
+    grid-template-columns: 1fr;
+  }
+}
