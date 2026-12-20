@@ -495,6 +495,20 @@ export default function AssistantPage() {
                       </div>
                     )}
 
+                    {/* Number grounding check (model-written answers only) */}
+                    {msg.verification && msg.verification.checked > 0 && (
+                      <div
+                        className={`ww-badge ${
+                          msg.verification.unverified.length === 0 ? "ww-badge-success" : "ww-badge-warning"
+                        }`}
+                        style={{ marginTop: 10 }}
+                      >
+                        {msg.verification.unverified.length === 0
+                          ? `All ${msg.verification.checked} figures traced to a calculator or source`
+                          : `${msg.verification.verified} of ${msg.verification.checked} figures traced; ${msg.verification.unverified.length} unverified`}
+                      </div>
+                    )}
+
                     {/* Grounded RAG Citations */}
                     {msg.citations && msg.citations.length > 0 && (
                       <div className={styles.citationsBox}>

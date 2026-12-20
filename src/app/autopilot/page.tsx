@@ -14,6 +14,7 @@ import {
   Scale,
   CalendarClock,
   Scissors,
+  Footprints,
   Database,
   AlertTriangle,
   ChevronDown,
@@ -46,6 +47,7 @@ const TOOL_ICONS: Record<string, React.ComponentType<{ size?: number }>> = {
   paytm_optimize_loan_vs_sip: Scale,
   paytm_build_salary_autopilot: CalendarClock,
   paytm_detect_spending_leaks: Scissors,
+  paytm_build_trust_ladder: Footprints,
 };
 
 export default function AutopilotMcpPage() {
@@ -143,7 +145,7 @@ export default function AutopilotMcpPage() {
         await invokeMcpTool(tool.name, true);
       }
       await loadCatalog();
-      showToast("Full 5-Point Paytm MCP Money Scan complete!", "success");
+      showToast("Full Paytm MCP Money Scan complete!", "success");
     } finally {
       setRunningAll(false);
     }
@@ -220,7 +222,7 @@ export default function AutopilotMcpPage() {
             disabled={runningAll || loadingCatalog}
           >
             {runningAll ? <Loader2 size={17} className="ww-spin" /> : <Zap size={17} />}
-            <span>{runningAll ? "Running 5 MCP Tools..." : "Run Full 5-Point Money Scan"}</span>
+            <span>{runningAll ? "Running all MCP tools..." : "Run Full Money Scan"}</span>
           </button>
         </div>
 
@@ -240,7 +242,7 @@ export default function AutopilotMcpPage() {
         </div>
       </section>
 
-      {/* 5 High-Pain Agentic MCP Workflows */}
+      {/* Agentic MCP Workflows */}
       {loadingCatalog ? (
         <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
           <div className="ww-skeleton" style={{ height: 120 }} />

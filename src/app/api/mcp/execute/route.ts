@@ -10,6 +10,7 @@ const executeActionSchema = z.object({
     "prepay_highest_rate_loan",
     "execute_salary_autopilot",
     "create_leak_recovery_sip",
+    "start_trust_ladder_rung",
   ]),
   label: z.string().min(2),
   description: z.string().min(2),

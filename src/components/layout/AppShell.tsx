@@ -51,6 +51,7 @@ const NAV_GROUPS: Array<{ title: string; items: NavItem[] }> = [
     title: "Intelligence & Learn",
     items: [
       { label: "AI Assistant", href: "/assistant", icon: Bot, badge: "RAG" },
+      { label: "Trust Ladder", href: "/trust", icon: ShieldCheck, badge: "NEW" },
       { label: "AI Autopilot", href: "/autopilot", icon: Cpu, badge: "MCP" },
       { label: "Learning Centre", href: "/learning", icon: BookOpen },
     ],
