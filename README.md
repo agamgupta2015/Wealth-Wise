@@ -22,14 +22,23 @@ WealthWise is a full-stack personal financial wellness and wealth management pla
    - **Loan Prepayment Calculator** (interest saved, tenure reduced, original vs. prepaid balance chart)
 5. **Financial Goal Planner (`/goals`)**: Create, edit, delete, and record contributions toward Emergency Funds, House Down Payments, Cars, Education, Travel, or Retirement with required monthly savings, projected completion dates, and on-track indicators.
 6. **AI Financial Education Assistant & RAG (`/assistant`)**: Persistent multi-session AI chat using OpenAI Function/Tool Calling (`calculate_monthly_surplus`, `calculate_sip_projection`, `calculate_loan_emi`, `calculate_inflation_impact`, `search_financial_knowledge`) + user profile/goal context + direct RAG Knowledge Base Explorer citing SEBI/RBI/AMFI/DICGC/PFRDA materials.
-7. **Paytm AI Autopilot / MCP Hub (`/autopilot`)**: Live JSON-RPC 2.0 Model Context Protocol (`POST /api/mcp`, v2024-11-05) solving 5 real everyday money headaches with explicit Human-in-the-Loop approval and immutable audit trails:
+7. **Paytm AI Autopilot / MCP Hub (`/autopilot`)**: Live JSON-RPC 2.0 Model Context Protocol (`POST /api/mcp`, v2024-11-05) solving 6 real everyday money headaches with explicit Human-in-the-Loop approval and immutable audit trails:
    - `paytm_audit_sip_portfolio`: SIP Fee-Drag & Tax-Aware Rebalance X-Ray
    - `paytm_scan_idle_cash_leak`: Idle Bank Cash & 6-Month Emergency Shield Sweep
    - `paytm_optimize_loan_vs_sip`: Debt Avalanche Loan Prepayment vs. SIP Optimizer
    - `paytm_build_salary_autopilot`: Salary-Day NPCI UPI AutoPay Router
    - `paytm_detect_spending_leaks`: UPI Spend-Leak to Micro-SIP Converter
-8. **Financial Learning Centre (`/learning`)**: 16 structured lessons across 8 Indian personal finance tracks with reading times, Beginner/Intermediate badges, real INR examples, interactive knowledge-check quizzes, and persistent completion progress.
-9. **User Profile, Portfolio & Settings (`/profile`, `/settings`)**: Manage personal details, tracked `Investment` holdings, active `Loan` records, password security, JSON data export, and live runtime integration status.
+   - `paytm_build_trust_ladder`: Fear-to-Confidence Trust Ladder (see module 8)
+8. **Trust Ladder (`/trust`)**: Built for the FD and gold saver who fears that money in mutual funds will sink. It runs on in-house models, with no external AI call:
+   - **Fear classifier** (`src/services/fear-classifier.ts`): a Naive Bayes model over words and character trigrams, trained on labelled English, Hinglish and Hindi sentences, that reads which fear is speaking (loss, fraud, lock-in, complexity, family stories).
+   - **Monte Carlo risk engine** (`src/services/risk-engine.ts`): simulates 2,000 futures to show, for the user's own amount, how often it ends in a loss, how that shrinks with time, and how it compares with a bank FD.
+   - **Comfort-limit sizing**: the user states the largest temporary fall they can tolerate; the engine picks the highest equity share whose bad-case first-year fall stays inside it.
+   - **4-step ladder**: safety net, a small withdrawal drill, a first staged investment, then a monthly SIP. Each step needs explicit approval, steps cannot be skipped, and amounts are recomputed on the server at execution.
+   - **Paytm gateway** (`src/services/paytm-gateway.ts`): the single interface every order goes through. Only a sandbox adapter exists today; a live Paytm adapter would be added here.
+   - The assistant remembers the user's worry and comfort limit across chats, and every rupee or percent figure in a model-written reply is checked against tool outputs (`src/services/number-verifier.ts`); untraceable figures are flagged.
+   - Risk figures come from stated planning assumptions, not a fit to historical market data.
+9. **Financial Learning Centre (`/learning`)**: 16 structured lessons across 8 Indian personal finance tracks with reading times, Beginner/Intermediate badges, real INR examples, interactive knowledge-check quizzes, and persistent completion progress.
+10. **User Profile, Portfolio & Settings (`/profile`, `/settings`)**: Manage personal details, tracked `Investment` holdings, active `Loan` records, password security, JSON data export, and live runtime integration status.
 
 ---
 
@@ -61,6 +70,7 @@ Key environment variables:
 - `JWT_SECRET`: Strong secret string for signing HTTP-only JWT session cookies.
 - `OPENAI_API_KEY`: Your OpenAI API key for live GPT completions, tool calling, and embeddings. If omitted, WealthWise runs with its local deterministic tool + RAG retrieval engine.
 - `CHROMA_URL` *(optional)*: URL of a running ChromaDB instance for vector search.
+- `PAYTM_GATEWAY_MODE` *(optional)*: leave unset for the sandbox. `live` is reserved for a real Paytm adapter, which is not implemented yet.
 
 ### 3. Run Locally
 ```bash
@@ -78,6 +88,23 @@ npm run typecheck
 npm test
 npm run build
 ```
+
+---
+
+## Deploying to Vercel
+
+1. Import this GitHub repository into [Vercel](https://vercel.com/new).
+2. Add optional environment variables (`MONGODB_URI`, `JWT_SECRET`, `OPENAI_API_KEY`) in Project Settings.
+3. Deploy (zero additional build configuration required for Next.js 15 App Router).
+
+---
+
+## Pitch Deliverables & Docs
+
+- [API Documentation](docs/API.md)
+- [Team Sapphire 14-Slide Pitch Deck (PPTX)](docs/Team-Sapphire-WealthWise-Pitch.pptx)
+- [Team Sapphire Pitch Proposal (PDF)](docs/Team-Sapphire-WealthWise-Pitch.pdf)
+- [Complete Feature Guide (PDF)](docs/WealthWise-Complete-Feature-Guide.pdf)
 
 ---
 
