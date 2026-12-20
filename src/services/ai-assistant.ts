@@ -10,6 +10,9 @@ import {
 import { assessFinancialHealth } from "./financial-health";
 import { searchFinancialKnowledge } from "./rag";
 import { callMcpTool } from "./mcp-server";
+import { buildTrustPlan } from "./trust-engine";
+import { simulatePortfolio } from "./risk-engine";
+import { verifyNumbers } from "./number-verifier";
 import {
   ChatMessageRecord,
   CitationItem,
@@ -27,7 +30,9 @@ STRICT SAFETY & COMPLIANCE RULES:
 3. ALWAYS clarify that market-linked investments carry market risk and hypothetical returns are illustrative only.
 4. NEVER compute financial formulas in your head; ALWAYS invoke the provided deterministic calculation tools (calculate_monthly_surplus, calculate_sip_projection, calculate_loan_emi, calculate_inflation_impact, assess_financial_health) whenever numbers are involved.
 5. Use search_financial_knowledge to retrieve grounded Indian investor education guidance (SEBI, RBI, AMFI, PFRDA) and cite sources faithfully without inventing citations.
-6. Format responses cleanly with clear headings, concise bullet points, Indian Rupee formatting (₹1,00,000), and practical educational next steps.`;
+6. FEAR COMES FIRST. Many users are FD and gold savers who are afraid of mutual funds. When a user expresses fear, doubt or distrust (in English, Hinglish or Hindi), do not lecture or push. Call build_trust_plan with their own words, then: name their specific worry back to them, give the simulated downside for THEIR amount honestly (including how often it ends in loss), and offer only the next small step of the ladder. Never say an investment is "safe" or "guaranteed", and never dismiss the fear. Reply in the language the user wrote in.
+7. Use simulate_investment_risk for any "how much can I lose" or "what are the chances" question. State that results are simulated from assumptions, not predictions.
+8. Format responses cleanly with clear headings, concise bullet points, Indian Rupee formatting (₹1,00,000), and practical educational next steps.`;
 
 const OPENAI_TOOLS: OpenAI.Chat.Completions.ChatCompletionTool[] = [
   {
@@ -113,6 +118,43 @@ const OPENAI_TOOLS: OpenAI.Chat.Completions.ChatCompletionTool[] = [
           query: { type: "string", description: "Topic or question to retrieve educational context for" },
         },
         required: ["query"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "build_trust_plan",
+      description:
+        "For a user who is afraid or unsure about investing. Classifies which fear is speaking, simulates the real downside for their amount, sizes equity exposure from the fall they can tolerate, and returns a 4-step ladder with the next step to approve. Remembers the user's worry for future chats.",
+      parameters: {
+        type: "object",
+        properties: {
+          fearText: { type: "string", description: "The user's worry, quoted in their own words" },
+          amount: { type: "number", description: "INR the user is considering investing, if stated" },
+          sleepWellInr: {
+            type: "number",
+            description: "Largest temporary fall in INR the user says they can tolerate, if stated",
+          },
+        },
+        required: ["fearText"],
+      },
+    },
+  },
+  {
+    type: "function",
+    function: {
+      name: "simulate_investment_risk",
+      description:
+        "Monte Carlo simulation of a lump sum (and optional monthly SIP) in a mix of equity index fund and debt fund. Returns, for 1/3/5/7/10 years, the chance of ending in loss, the chance of beating a bank FD, and bad-case/typical/good-case values.",
+      parameters: {
+        type: "object",
+        properties: {
+          amount: { type: "number", description: "Lump sum in INR" },
+          equityPercent: { type: "number", description: "Share in equity index fund, 0-100; the rest is a debt fund" },
+          monthlySip: { type: "number", description: "Optional monthly SIP in INR" },
+        },
+        required: ["amount", "equityPercent"],
       },
     },
   },
@@ -258,6 +300,72 @@ async function executeDeterministicTool(
         excerpt: r.excerpt,
       }));
     }
+    case "build_trust_plan": {
+      if (!userId) return { error: "User context required for a trust plan" };
+      const plan = await buildTrustPlan(userId, {
+        fearText: typeof args.fearText === "string" ? args.fearText : undefined,
+        amount: args.amount !== undefined ? Number(args.amount) : undefined,
+        sleepWellInr: args.sleepWellInr !== undefined ? Number(args.sleepWellInr) : undefined,
+      });
+      const next = plan.ladder.find((r) => r.status === "current");
+      collectedTools.push({
+        toolName,
+        label: "Trust Engine (fear classifier + Monte Carlo risk)",
+        inputs: plan.inputs,
+        outputs: {
+          mainWorry: plan.fear.ranked[0].label,
+          comfortMix: `${plan.sleepWell.equityPct}% index / ${plan.sleepWell.debtPct}% debt`,
+          badCaseYearOneFall: formatINR(plan.sleepWell.badCaseDipInr),
+          nextStep: next ? `Step ${next.rung}: ${next.title}` : "All steps complete",
+        },
+      });
+      return {
+        fear: { ranked: plan.fear.ranked, lowSignal: plan.fear.lowSignal },
+        inputs: plan.inputs,
+        comfortMix: plan.sleepWell,
+        riskAtComfortMix: plan.mixRisk,
+        riskIfAllEquity: plan.equityOnlyRisk,
+        reassurances: plan.reassurances.slice(0, 2),
+        ladder: plan.ladder.map((r) => ({
+          step: r.rung,
+          title: r.title,
+          status: r.status,
+          amountInr: r.amountInr,
+          cadence: r.cadence,
+          why: r.why,
+          exitRule: r.exitRule,
+        })),
+        howToApprove: "The user approves each step on the Trust Ladder page; nothing executes from chat.",
+        assumptions: plan.assumptions,
+        disclaimer: plan.disclaimer,
+      };
+    }
+    case "simulate_investment_risk": {
+      const inputs = {
+        amount: Math.max(1000, Number(args.amount || 50000)),
+        equityPercent: Math.min(100, Math.max(0, Number(args.equityPercent ?? 50))),
+        monthlySip: Math.max(0, Number(args.monthlySip || 0)),
+      };
+      const rows = simulatePortfolio({
+        amount: inputs.amount,
+        monthlySip: inputs.monthlySip,
+        mix: { equity: inputs.equityPercent, debt: 100 - inputs.equityPercent },
+      });
+      const y1 = rows[0];
+      const y5 = rows.find((r) => r.years === 5) || rows[rows.length - 1];
+      collectedTools.push({
+        toolName,
+        label: "Monte Carlo Risk Simulator (2,000 futures)",
+        inputs,
+        outputs: {
+          lossChanceAfter1Year: `${y1.lossChancePct}%`,
+          lossChanceAfter5Years: `${y5.lossChancePct}%`,
+          beatFdChanceAfter5Years: `${y5.beatFdChancePct}%`,
+          badCaseAfter5Years: formatINR(y5.badCase),
+        },
+      });
+      return { inputs, horizons: rows, note: "Simulated from stated assumptions, not a prediction." };
+    }
     case "run_paytm_mcp_workflow": {
       if (!userId) return { error: "User context required for MCP workflow" };
       const target = String(args.toolName || "paytm_audit_sip_portfolio");
@@ -309,7 +417,11 @@ function buildUserFinancialContext(
 - Total Outstanding Loans: ${formatINR(profile.outstandingLoans)} | Dependents: ${profile.dependents}
 - Financial Health Score: ${health.overallScore}/100 (${health.grade})
 - Saved Goals:
-${goalLines}`;
+${goalLines}${
+    profile.trustState
+      ? `\n- REMEMBERED FROM EARLIER: the user said "${profile.trustState.fearText || "(no words given)"}" (main worry: ${profile.trustState.primaryFear}). They are considering ${formatINR(profile.trustState.amount)}, can tolerate a temporary fall of ${formatINR(profile.trustState.sleepWellInr)}, and have completed Trust Ladder steps: ${profile.trustState.completedRungs.length > 0 ? profile.trustState.completedRungs.join(", ") : "none yet"}. Be consistent with this.`
+      : ""
+  }`;
 }
 
 /**
@@ -398,6 +510,58 @@ async function generateLocalRagDemoResponse(params: {
             : /leak|subscription|lifestyle spend|cut expense/i.test(lower)
               ? "paytm_detect_spending_leaks"
               : null;
+
+  // Scenario Trust: the user is expressing fear or distrust about investing.
+  const isFear =
+    /scared|afraid|fear|worried|nervous|sink|lose (?:my|all|every)|is it safe|risky|fraud|scam|cheat|trust|locked|stuck|\bdar+\b|doob|\bdub\b|nuksan|ghata|dhokha|bharosa|fas jay|डर|डूब|नुकसान|धोखा|भरोसा|फंस/i.test(
+      message
+    );
+
+  if (isFear) {
+    const plan = await buildTrustPlan(userId, {
+      fearText: message,
+      amount: parsed.sipAmount ?? undefined,
+    });
+    const next = plan.ladder.find((r) => r.status === "current");
+    const eq1 = plan.equityOnlyRisk[0];
+    const eq7 = plan.equityOnlyRisk.find((r) => r.years === 7) || eq1;
+    toolCalls.push({
+      toolName: "build_trust_plan",
+      label: "Trust Engine (fear classifier + Monte Carlo risk)",
+      inputs: plan.inputs,
+      outputs: {
+        mainWorry: plan.fear.ranked[0].label,
+        comfortMix: `${plan.sleepWell.equityPct}% index / ${plan.sleepWell.debtPct}% debt`,
+        badCaseYearOneFall: formatINR(plan.sleepWell.badCaseDipInr),
+        nextStep: next ? `Step ${next.rung}: ${next.title}` : "All steps complete",
+      },
+    });
+
+    sections.push(
+      `### What I am hearing: "${plan.fear.ranked[0].label}"\n` +
+        `That is a reasonable worry, and I will not tell you it cannot happen. Here is what the numbers say for your own amount.`
+    );
+    sections.push(
+      plan.reassurances
+        .slice(0, 2)
+        .map((r) => `### ${r.title}\n${r.body}\n\n*Source: ${r.source}*`)
+        .join("\n\n")
+    );
+    sections.push(
+      `### The honest downside for ${formatINR(plan.inputs.amount)}\n` +
+        `- **All in equity, after 1 year:** ends below what you put in in **${eq1.lossChancePct}%** of 2,000 simulated futures.\n` +
+        `- **All in equity, after 7 years:** **${eq7.lossChancePct}%**.\n` +
+        `- **At a mix sized to your comfort limit of ${formatINR(plan.inputs.sleepWellInr)}** (${plan.sleepWell.equityPct}% index fund, ${plan.sleepWell.debtPct}% debt fund): bad-case temporary fall in year one is about **${formatINR(plan.sleepWell.badCaseDipInr)}**.\n\n` +
+        `*Simulated from stated assumptions, not a prediction.*`
+    );
+    if (next) {
+      sections.push(
+        `### Your next small step (Step ${next.rung} of 4): ${next.title}\n` +
+          `${next.why}\n\n**How you get out:** ${next.exitRule}\n\n` +
+          `Open **Trust Ladder** in the left sidebar to review and approve it. Nothing happens until you do.`
+      );
+    }
+  }
 
   if (mcpIntent) {
     const analysis = (await executeDeterministicTool(
@@ -502,7 +666,8 @@ async function generateLocalRagDemoResponse(params: {
   }
 
   // Scenario B: Explicit SIP / Mutual Fund Calculation Question
-  if (/sip|mutual fund|compound|lumpsum/i.test(lower) && !toolCalls.some((t) => t.toolName === "calculate_sip_projection")) {
+  // Skipped when the user is voicing a fear: a large projection there reads as a sales push.
+  if (!isFear && /sip|mutual fund|compound|lumpsum/i.test(lower) && !toolCalls.some((t) => t.toolName === "calculate_sip_projection")) {
     const sipAmt = parsed.sipAmount || (includeProfileContext && profile?.monthlyInvestmentContribution ? profile.monthlyInvestmentContribution : 10000);
     const years = parsed.years || 10;
     const rate = parsed.rate || 12;
@@ -677,6 +842,8 @@ export async function runAIAssistantTurn(params: {
 
       let assistantReply = response.choices[0]?.message;
       let loops = 0;
+      // Everything the model was shown; its figures must trace back to this.
+      const evidence: unknown[] = [messages[1].content, message, history.slice(-10).map((m) => m.content)];
 
       while (assistantReply?.tool_calls && assistantReply.tool_calls.length > 0 && loops < 4) {
         loops++;
@@ -696,6 +863,7 @@ export async function runAIAssistantTurn(params: {
             collectedTools,
             userId
           );
+          evidence.push(result);
           messages.push({
             role: "tool",
             tool_call_id: call.id,
@@ -713,9 +881,15 @@ export async function runAIAssistantTurn(params: {
         assistantReply = response.choices[0]?.message;
       }
 
-      const finalText =
+      let finalText =
         assistantReply?.content?.trim() ||
         "I could not generate a complete response right now. Please try rephrasing your financial question.";
+
+      // Grounding check: flag any figure the model wrote that no tool or source produced.
+      const verification = verifyNumbers(finalText, evidence);
+      if (verification.unverified.length > 0) {
+        finalText += `\n\n*Check before relying on these: ${verification.unverified.join(", ")} could not be traced to a calculator or source.*`;
+      }
 
       const assistantMessage = await db.createChatMessage({
         sessionId,
@@ -725,6 +899,7 @@ export async function runAIAssistantTurn(params: {
         citations: collectedCitations,
         toolCalls: collectedTools,
         mode: "openai",
+        verification,
       });
 
       return { sessionId, userMessage, assistantMessage, mode: "openai" };

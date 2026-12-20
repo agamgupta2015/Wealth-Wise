@@ -9,6 +9,7 @@ import {
 import { assessFinancialHealth } from "./financial-health";
 import { McpProposedAction, McpWorkflowAnalysis } from "@/types";
 import { formatINR } from "@/utils/format";
+import { buildTrustPlan, executeTrustRung, TRUST_CONNECTOR, TRUST_TOOL_NAME } from "./trust-engine";
 
 export const MCP_PROTOCOL_VERSION = "2024-11-05";
 
@@ -117,6 +118,32 @@ export const MCP_TOOLS: McpToolDefinition[] = [
           type: "number",
           description: "Percentage of discretionary spend to redirect to SIP (default 20)",
           default: 20,
+        },
+      },
+    },
+  },
+  {
+    name: TRUST_TOOL_NAME,
+    title: "Fear-to-Confidence Trust Ladder",
+    connector: TRUST_CONNECTOR,
+    painPoint:
+      "FD and gold savers avoid mutual funds because they fear the money will sink, get stuck, or be stolen, and nobody shows them the real size of that risk for their own amount.",
+    description:
+      "Diagnoses which fear is holding the user back, simulates the real downside for their amount, sizes market exposure from the fall they say they can tolerate, and proposes the next small, reversible step on a 4-step ladder.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        fearText: {
+          type: "string",
+          description: "The user's worry in their own words (English, Hinglish or Hindi)",
+        },
+        amount: {
+          type: "number",
+          description: "INR the user is considering moving out of FD/savings",
+        },
+        sleepWellInr: {
+          type: "number",
+          description: "Largest temporary fall in INR the user can watch without panicking",
         },
       },
     },
@@ -629,6 +656,59 @@ async function runSpendingLeakDetector(
   };
 }
 
+async function runTrustLadder(
+  userId: string,
+  args: Record<string, unknown>
+): Promise<McpWorkflowAnalysis> {
+  const plan = await buildTrustPlan(userId, {
+    fearText: typeof args.fearText === "string" ? args.fearText : undefined,
+    amount: args.amount !== undefined ? Number(args.amount) : undefined,
+    sleepWellInr: args.sleepWellInr !== undefined ? Number(args.sleepWellInr) : undefined,
+  });
+
+  const next = plan.ladder.find((r) => r.status === "current" && r.action);
+  const doneCount = plan.ladder.filter((r) => r.status === "done").length;
+  const equity1 = plan.equityOnlyRisk.find((r) => r.years === 1) || plan.equityOnlyRisk[0];
+  const equity7 = plan.equityOnlyRisk.find((r) => r.years === 7) || plan.equityOnlyRisk[plan.equityOnlyRisk.length - 1];
+  const primaryLabel = plan.fear.ranked[0].label;
+
+  return {
+    toolName: TRUST_TOOL_NAME,
+    connector: TRUST_CONNECTOR,
+    headline: next
+      ? `Trust Ladder step ${next.rung} of 4 ready: ${next.title}`
+      : doneCount === 4
+        ? "Trust Ladder complete: all 4 steps done"
+        : "Trust Ladder: finish your safety net to unlock the next step",
+    severity: next ? "opportunity" : doneCount === 4 ? "healthy" : "attention",
+    estimatedBenefitLabel: "Bad-Case Year-One Fall at Your Mix",
+    estimatedBenefitInr: plan.sleepWell.badCaseDipInr,
+    findings: [
+      `Main worry detected: "${primaryLabel}"${plan.fear.lowSignal ? " (default; tell us more for a better read)" : ""}.`,
+      plan.reassurances[0].body,
+      `All-equity for comparison: below the amount put in in ${equity1.lossChancePct}% of simulated futures after 1 year, ${equity7.lossChancePct}% after 7 years.`,
+      `Sized to your comfort limit of ${formatINR(plan.inputs.sleepWellInr)}: ${plan.sleepWell.equityPct}% index fund, ${plan.sleepWell.debtPct}% debt fund.`,
+    ],
+    metrics: [
+      { label: "Amount Considered", value: formatINR(plan.inputs.amount) },
+      { label: "Comfort Limit", value: formatINR(plan.inputs.sleepWellInr) },
+      { label: "Comfort Mix (Equity/Debt)", value: `${plan.sleepWell.equityPct}% / ${plan.sleepWell.debtPct}%` },
+      { label: "Ladder Progress", value: `${doneCount} of 4 steps` },
+    ],
+    proposedAction: next?.action ?? {
+      actionType: "start_trust_ladder_rung",
+      label: "No step to approve right now",
+      description:
+        doneCount === 4
+          ? "Every step of the ladder is complete."
+          : "Build your 3-month safety net first; the next step unlocks automatically.",
+      safetyChecks: ["Nothing will be executed."],
+      params: { rung: 0 },
+    },
+    disclaimer: plan.disclaimer,
+  };
+}
+
 export async function callMcpTool(
   userId: string,
   toolName: string,
@@ -651,6 +731,9 @@ export async function callMcpTool(
       break;
     case "paytm_detect_spending_leaks":
       analysis = await runSpendingLeakDetector(userId, args);
+      break;
+    case TRUST_TOOL_NAME:
+      analysis = await runTrustLadder(userId, args);
       break;
     default:
       throw new Error(`Unknown MCP tool: ${toolName}`);
@@ -914,6 +997,11 @@ export async function executeApprovedMcpAction(
         resultPayload: { goalId: goal._id, monthlyAmount },
       });
       return { message: msg, receipt: { goalId: goal._id, monthlyAmount } };
+    }
+
+    case "start_trust_ladder_rung": {
+      // Amounts are recomputed server-side from the saved plan; the client only names the step.
+      return executeTrustRung(userId, Number(action.params.rung));
     }
 
     default:

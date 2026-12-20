@@ -32,6 +32,8 @@ export interface FinancialProfileRecord {
   emergencyFund: number;
   dependents: number;
   monthlyInvestmentContribution: number;
+  /** Remembered fear profile, comfort limit and Trust Ladder progress. */
+  trustState?: TrustState;
   createdAt: string;
   updatedAt: string;
 }
@@ -152,6 +154,8 @@ export interface ChatMessageRecord {
   citations?: CitationItem[];
   toolCalls?: ToolExecutionSummary[];
   mode?: "openai" | "demo-rag";
+  /** Result of checking every rupee/percent figure in the reply against tool outputs. */
+  verification?: NumberVerification;
   createdAt: string;
 }
 
@@ -231,7 +235,8 @@ export interface McpProposedAction {
     | "sweep_idle_cash_to_goal"
     | "prepay_highest_rate_loan"
     | "execute_salary_autopilot"
-    | "create_leak_recovery_sip";
+    | "create_leak_recovery_sip"
+    | "start_trust_ladder_rung";
   label: string;
   description: string;
   safetyChecks: string[];
@@ -301,4 +306,87 @@ export interface DashboardSummary {
     aiMode: "openai" | "demo-rag";
     vectorMode: "chromadb" | "mongodb-embeddings" | "local-rag";
   };
+}
+
+// ======================== TRUST ENGINE ========================
+
+export type FearType = "loss" | "fraud" | "liquidity" | "complexity" | "hearsay";
+
+export interface FearDiagnosis {
+  /** Fears ranked by model probability, highest first. */
+  ranked: Array<{ fear: FearType; label: string; probability: number }>;
+  primary: FearType;
+  /** True when the text gave the model too little to go on and the default was used. */
+  lowSignal: boolean;
+  model: string;
+}
+
+export interface NumberVerification {
+  checked: number;
+  verified: number;
+  unverified: string[];
+}
+
+export interface PortfolioMix {
+  equity: number;
+  debt: number;
+  gold: number;
+  fd: number;
+}
+
+export interface HorizonRisk {
+  years: number;
+  invested: number;
+  /** Share of simulated futures that end below the amount put in (0-100). */
+  lossChancePct: number;
+  /** Share of simulated futures that end above a bank FD with the same money (0-100). */
+  beatFdChancePct: number;
+  badCase: number;
+  typical: number;
+  goodCase: number;
+  fdValue: number;
+  /** A bad-case (1-in-20) temporary fall below the amount put in, at any point up to this horizon. */
+  badCaseDipInr: number;
+}
+
+export interface TrustState {
+  fearText: string;
+  primaryFear: FearType;
+  amount: number;
+  sleepWellInr: number;
+  completedRungs: number[];
+  updatedAt: string;
+}
+
+export interface TrustRung {
+  rung: number;
+  title: string;
+  status: "done" | "current" | "locked";
+  amountInr: number;
+  cadence: "one-time" | "monthly" | "none";
+  instrument: string;
+  why: string;
+  proof: string;
+  exitRule: string;
+  action: McpProposedAction | null;
+}
+
+export interface TrustPlan {
+  fear: FearDiagnosis;
+  inputs: { fearText: string; amount: number; sleepWellInr: number };
+  sleepWell: {
+    equityPct: number;
+    debtPct: number;
+    badCaseDipInr: number;
+    curve: Array<{ equityPct: number; badCaseDipInr: number }>;
+  };
+  /** Risk of the recommended mix over time. */
+  mixRisk: HorizonRisk[];
+  /** Risk of putting everything in equity, shown for honest comparison. */
+  equityOnlyRisk: HorizonRisk[];
+  reassurances: Array<{ fear: FearType; title: string; body: string; source: string }>;
+  ladder: TrustRung[];
+  assumptions: string[];
+  gatewayMode: "sandbox" | "live";
+  disclaimer: string;
 }

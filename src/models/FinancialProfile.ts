@@ -12,6 +12,7 @@ export interface IFinancialProfile {
   emergencyFund: number;
   dependents: number;
   monthlyInvestmentContribution: number;
+  trustState?: Record<string, unknown>;
 }
 
 const FinancialProfileSchema = new Schema<IFinancialProfile>(
@@ -27,6 +28,7 @@ const FinancialProfileSchema = new Schema<IFinancialProfile>(
     emergencyFund: { type: Number, required: true, min: 0, default: 0 },
     dependents: { type: Number, min: 0, default: 0 },
     monthlyInvestmentContribution: { type: Number, min: 0, default: 0 },
+    trustState: { type: Schema.Types.Mixed, default: undefined },
   },
   { timestamps: true }
 );

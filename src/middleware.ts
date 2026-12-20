@@ -9,6 +9,7 @@ const PROTECTED_PREFIXES = [
   "/goals",
   "/assistant",
   "/autopilot",
+  "/trust",
   "/learning",
   "/profile",
   "/settings",

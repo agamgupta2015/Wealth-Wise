@@ -20,6 +20,7 @@ export interface IChatMessage {
     outputs: Record<string, unknown>;
   }>;
   mode?: "openai" | "demo-rag";
+  verification?: { checked: number; verified: number; unverified: string[] };
 }
 
 const ChatMessageSchema = new Schema<IChatMessage>(
@@ -31,6 +32,7 @@ const ChatMessageSchema = new Schema<IChatMessage>(
     citations: { type: Schema.Types.Mixed, default: [] },
     toolCalls: { type: Schema.Types.Mixed, default: [] },
     mode: { type: String, enum: ["openai", "demo-rag"], default: "demo-rag" },
+    verification: { type: Schema.Types.Mixed, default: undefined },
   },
   { timestamps: true }
 );
